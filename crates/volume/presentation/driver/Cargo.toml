@@ -1,0 +1,17 @@
+[package]
+name = "volume_presentation_driver"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+r-efi.workspace = true
+volume_adapter_disk_reading_disk_io.workspace = true
+volume_application.workspace = true
+volume_core_identifier.workspace = true
+volume_core_volume_group.workspace = true
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+missing_errors_doc = "allow"

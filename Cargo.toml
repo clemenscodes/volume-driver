@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/volume/core/checksum",
+  "crates/volume/core/record",
+  "crates/volume/core/identifier",
+  "crates/volume/core/label",
+  "crates/volume/core/metadata_area",
+  "crates/volume/core/configuration",
+  "crates/volume/core/volume_group",
+  "crates/volume/application",
+  "crates/volume/adapter/disk_reading/disk_io",
+  "crates/volume/presentation/driver",
+]
+default-members = [
+  "crates/volume/core/checksum",
+  "crates/volume/core/record",
+  "crates/volume/core/identifier",
+  "crates/volume/core/label",
+  "crates/volume/core/metadata_area",
+  "crates/volume/core/configuration",
+  "crates/volume/core/volume_group",
+  "crates/volume/application",
+  "crates/volume/adapter/disk_reading/disk_io",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+volume_core_checksum = { path = "crates/volume/core/checksum" }
+volume_core_record = { path = "crates/volume/core/record" }
+volume_core_identifier = { path = "crates/volume/core/identifier" }
+volume_core_label = { path = "crates/volume/core/label" }
+volume_core_metadata_area = { path = "crates/volume/core/metadata_area" }
+volume_core_configuration = { path = "crates/volume/core/configuration" }
+volume_core_volume_group = { path = "crates/volume/core/volume_group" }
+volume_application = { path = "crates/volume/application" }
+volume_adapter_disk_reading_disk_io = { path = "crates/volume/adapter/disk_reading/disk_io" }
+r-efi = { version = "=5.3.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+missing_errors_doc = "allow"

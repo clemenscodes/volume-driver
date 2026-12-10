@@ -1,0 +1,16 @@
+[package]
+name = "volume_application"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+volume_core_checksum.workspace = true
+volume_core_configuration.workspace = true
+volume_core_identifier.workspace = true
+volume_core_label.workspace = true
+volume_core_metadata_area.workspace = true
+volume_core_volume_group.workspace = true
+
+[lints]
+workspace = true
